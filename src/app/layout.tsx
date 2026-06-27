@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Image from "next/image";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,11 +24,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={` h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <header className="flex flex-col gap-8 items-center justify-center p-10">
+          <Image
+            src="/test-logo.png"
+            width={80}
+            height={80}
+            unoptimized
+            alt=""
+          />
+          <div className="flex flex-col gap-3 items-center justify-center">
+            <h1 className="font-bold text-6xl max-md:text-4xl">alkye</h1>
+            <p className="font-medium text-gray-500">
+              The easiest test you will ever do
+            </p>
+          </div>
+        </header>
+        {children}
+      </body>
     </html>
   );
 }
